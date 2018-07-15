@@ -10,9 +10,9 @@ It works well as a batch job, whether a for-loop or managed by a directory watch
 
 ### What are some similar commercial OCR programs?
 
-Abbyy FineReader 12 is the author's recommendation for anyone who needs to create a PDF whose annotated text needs to be perfect. This program automatically recognizes text and then gives the user the opportunity to correct it. However, this is boring and some might even say, soul destroying. It is very sophisticated at detecting document elements such as tables and converting them to spreadsheets. For example, if one needs to extract scientific data from a scanned image, turn to FineReader. Its OCR is much slower than OCRmyPDF, but higher quality even when unsupervised.
+Abbyy FineReader 12 is the author's recommendation for anyone who needs to create a PDF whose annotated text needs to be perfect. This program automatically recognizes text and then gives the user the opportunity to correct it. However, this is boring (and some might even say, soul destroying). It is very sophisticated at detecting document elements such as tables and converting them to spreadsheets. For example, if one needs to extract scientific data from a scanned image, turn to FineReader. Its OCR is much slower than OCRmyPDF, but probably more accurate.
 
-Adobe Acrobat XI can perform OCR, but it is slower than OCRmyPDF and similar in accuracy. It does a better job of preserving the original page's content, however. If you work with PDFs extensively, you will find many uses for Acrobat.
+Adobe Acrobat XI can perform OCR, but it is slower than OCRmyPDF and similar in accuracy.
 
 ### How good is the OCR?
 
@@ -27,6 +27,10 @@ Unfortunately, in many files certain patterns will confuse Tesseract, and it wil
 If possible, OCRmyPDF will insert a text layer into your PDF and convert the result to PDF/A. PDF/A conversion may (probably does) transcode images to a standardized colorspace, which is what you want for long term archiving. Auto-rotation correction can be done without changing the quality of the image layer.
 
 For some options and some PDF files, it will instead rasterize your PDF at the resolution of the highest quality image on a given page, perform OCR on then image, and then construct a new PDF based on the image and text. In this case, the resulting PDF could be larger than the input if multiple images are present, and vector content will be lost.
+
+### Why doesn't OCRmyPDF provide "watch folder" or "hot folder" functionality?
+
+The UNIX principle of orthogonality: OCRmyPDF is really good at converting PDFs to OCR PDFs. It has one job, and aims to do that well. There are other tools we recommend that are really good at watching folders for changes and reacting to those changes (such as by launching an OCRmyPDF job): ``Gulp.js``, ``watchmedo`` and ``watchman`` are some examples.
 
 ## How do I...?
 

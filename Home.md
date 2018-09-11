@@ -8,7 +8,6 @@ If you wish to encrypt a PDF for the maintainer of OCRmyPDF only, you may use.
 
 ```bash
 
-gpg --recv-keys 4434eb74c4a35f7f --keyserver pgp.mit.edu
-gpg --output test.pdf.gpg --encrypt --receipient 4434eb74c4a35f7f test.pdf
-
+gpg --keyserver pgp.mit.edu --recv-keys 4434eb74c4a35f7f
+gpg --output test.pdf.gpg --encrypt --recipient 4434eb74c4a35f7f test.pdf
 ```
